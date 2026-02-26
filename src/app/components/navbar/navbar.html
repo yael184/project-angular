@@ -1,6 +1,13 @@
-<nav class="nav">
-  <a routerLink="/home" routerLinkActive="active">דף הבית</a>
-  <a routerLink="/products" routerLinkActive="active">מוצרים</a>
-  <a routerLink="/login" routerLinkActive="active">התחברות</a>
-  <a routerLink="/register" routerLinkActive="active">הרשמה</a>
-</nav>
+<div class="card shadow-2">
+    <p-menubar [model]="items">
+        <ng-template #start>
+            <span class="text-xl font-bold px-3 text-primary">GlamBeauty</span>
+        </ng-template>
+
+        <ng-template #end>
+            <div class="flex align-items-center gap-2">
+                <i class="pi pi-search p-2 cursor-pointer"></i>
+            </div>
+        </ng-template>
+    </p-menubar>
+</div>
