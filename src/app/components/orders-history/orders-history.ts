@@ -8,6 +8,8 @@ import { DataViewModule } from 'primeng/dataview';
 import { TagModule } from 'primeng/tag';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { UsersService } from '../../services/users-service';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-orders-history',
@@ -18,6 +20,8 @@ import { ToastModule } from 'primeng/toast';
 })
 export class OrdersHistory {
   orderService = inject(OrderService);
+  userService = inject(UsersService);
+  authService = inject(AuthService);
   messageService = inject(MessageService);
   orders = signal<Order[]>([]);
 
@@ -26,7 +30,7 @@ export class OrdersHistory {
   }
 
   loadOrders() {
-    this.orderService.getOrders().subscribe({
+    this.userService.getUserOrders(this.authService.currentUser()?.id || 0).subscribe({
       next: (data) => {
         this.orders.set(Array.isArray(data) ? data : [data]);
       },

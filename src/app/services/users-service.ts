@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User } from '../models/user.model';
 import { LoginUser } from '../models/login-user';
+import { Order } from '../models/order.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -29,6 +30,8 @@ export class UsersService {
     return this.http.put<User>(`${this.baseUrl}/api/users/${id}`, user);
   }
 
-
+  getUserOrders(userId: number) {
+    return this.http.get<Order[]>(`${this.baseUrl}/api/users/${userId}/orders`);
+  }
 
 }

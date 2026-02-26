@@ -6,6 +6,10 @@ import { Register } from './components/register/register';
 import { ProductDetail } from './components/product-detail/product-detail';
 import { Cart } from './components/cart/cart';
 import { Account } from './components/account/account';
+import { Admin } from './components/admin/admin';
+import { MannageProducts } from './components/admin/mannage-products/mannage-products';
+import { MannageOrders } from './components/admin/mannage-orders/mannage-orders';
+import { adminGuard } from './services/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -16,7 +20,11 @@ export const routes: Routes = [
   { path: 'product-details/:id', component: ProductDetail },
   { path: 'cart', component: Cart },
   { path: 'account', component: Account },
+  { path: 'admin', component: Admin , canActivate: [adminGuard],
+    children: [
+    {path: 'products', component: MannageProducts},
+    {path: 'orders', component: MannageOrders}]
+  },
   
-
-  // { path: '**', redirectTo: 'home' }
+  { path: '**', redirectTo: 'home' }
 ];

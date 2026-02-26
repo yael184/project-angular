@@ -3,7 +3,8 @@ import { Login } from '../login/login';
 import { Register } from '../register/register';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { TabsModule } from 'primeng/tabs'; 
-import { Tabs, TabList, Tab, TabPanels, TabPanel } from 'primeng/tabs';import { ButtonModule } from 'primeng/button';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from 'primeng/tabs';
+import { ButtonModule } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { OrdersHistory } from '../orders-history/orders-history';
 import { UpdateDetails } from '../update-details/update-details';
@@ -33,4 +34,5 @@ export class Account {
   logout() {
     this.authService.logout();
   }
+  isAdmin = this.authService.isAdmin();
 }

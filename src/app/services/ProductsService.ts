@@ -4,31 +4,34 @@ import { Observable } from 'rxjs';
 import { ProductModel } from '../models/product.model';
 import { signal, computed } from '@angular/core';
 import { ProductFilter } from '../models/product.model';
+
 @Injectable({ providedIn: 'root' }) 
 export class ProductsService {
   private baseUrl = 'https://localhost:44313';
   products = signal<ProductModel[]>([]);
-    loading = signal<boolean>(false);
+  loading = signal<boolean>(false);
   error = signal<string | null>(null);
   constructor(private http: HttpClient) {}
 
-  getAllProducts<ProductModel>(): Observable<ProductModel> {
-    return this.http.get<ProductModel>(`${this.baseUrl}/api/products`);
+  getAllProducts(): Observable<ProductModel[]> {
+    return this.http.get<ProductModel[]>(`${this.baseUrl}/api/products`);
   }
   getProductById<ProductModel>(id: number): Observable<ProductModel> {
     return this.http.get<ProductModel>(`${this.baseUrl}/api/products/${id}`);
   }
 
-  post<T>(path: string, body: any): Observable<T> {
-    return this.http.post<T>(`${this.baseUrl}/${path}`, body);
+  post<ProductModel>(product:ProductModel): Observable<ProductModel> {
+    return this.http.post<ProductModel>(`${this.baseUrl}/api/products`, product);
   }
 
-  put<T>(path: string, body: any): Observable<T> {
-    return this.http.put<T>(`${this.baseUrl}/${path}`, body);
+  put<ProductModel>(id:number, product:ProductModel): Observable<ProductModel> {
+    return this.http.put<ProductModel>(`${this.baseUrl}/api/products/${id}`, product);
   }
+  
 
-  delete<T>(path: string): Observable<T> {
-    return this.http.delete<T>(`${this.baseUrl}/${path}`);
+  
+  delete(id: number): Observable<ProductModel> {
+    return this.http.delete<ProductModel>(`${this.baseUrl}/api/products/${id}`);
   }
   getProducts(filters?: ProductFilter): Observable<ProductModel[]> {
     this.loading.set(true);
@@ -82,4 +85,10 @@ export class ProductsService {
     });
   }
 
+  uploadImage(formData: FormData) {
+  return this.http.post<{ url: string }>(
+    'https://localhost:44313/api/Upload/upload',
+    formData
+  );}
+  
 }
